@@ -1,34 +1,18 @@
-# maritime-customs-data-quality-governance
+# Maritime & Customs Data Quality Governance
 
-\# Maritime \& Customs Data Quality Governance
+Automated **Governance-as-Code** pipeline for auditing supply chain and customs shipment records across **Completeness**, **Uniqueness**, **Validity**, and **Anomaly Detection**, generating an automated scorecard (`reports/dq_scorecard.md`).
 
+## Dataset
+- Audited against **DataCo Smart Supply Chain Dataset** (`DataCoSupplyChainDataset.csv` from Kaggle).
+- Large raw CSV files are excluded via `.gitignore`.
 
+## Project Structure
+- `src/dq_checks.py` — Runs rule-based quality checks, 3x IQR outlier detection on value-to-quantity ratios, and computes the DQ score.
+- `src/generate_report.py` — Generates `reports/dq_scorecard.md`.
+- `reports/dq_scorecard.md` — Latest automated governance scorecard.
+- `requirements.txt` — Python dependencies (`numpy`, `pandas`).
 
-Automated \*\*Governance-as-Code\*\* pipeline for auditing maritime and customs shipment records across core data quality dimensions (\*\*Completeness\*\*, \*\*Uniqueness\*\*, \*\*Validity\*\*, and \*\*Anomaly Detection\*\*), generating an automated governance scorecard.
-
-
-
-\## Project Structure
-
-\- `data/raw/customs\_shipments\_sample.csv` — Synthetic customs shipment sample dataset with injected anomalies for testing.
-
-\- `src/make\_sample\_data.py` — Generates the sample dataset.
-
-\- `src/dq\_checks.py` — Runs rule-based quality checks, IQR outlier detection on value-to-weight ratios, and computes the overall DQ score.
-
-\- `src/generate\_report.py` — Generates `reports/dq\_scorecard.md`.
-
-\- `reports/dq\_scorecard.md` — Latest automated governance scorecard.
-
-
-
-\## Quick Start (CMD)
-
+## Quick Start (CMD)
 ```cmd
-
 pip install -r requirements.txt
-
-python src\\make\_sample\_data.py
-
-python src\\generate\_report.py
-
+python src\generate_report.py
