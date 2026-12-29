@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+data/raw/DataCoSupplyChainDataset.csv
+data/raw/DescriptionDataCoSupplyChain.csv
+data/raw/tokenized_access_logs.csv
